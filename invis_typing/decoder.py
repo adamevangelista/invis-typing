@@ -170,12 +170,12 @@ class WordDecoder:
         if not raw:
             return "", []
         top = raw[0][0]
-        if any(ch.isdigit() for ch in top):
+        if top.isdigit():
             return top, [r[0] for r in raw[:3]]
 
         candidates = {}
         for text, _ in raw:
-            if text.isalpha():
+            if text.isalnum():
                 candidates[text] = text in self.lexicon.log_freq
             for w in self.lexicon.neighbours(text, self.max_edits, self.neighbours, prefix):
                 candidates[w] = True

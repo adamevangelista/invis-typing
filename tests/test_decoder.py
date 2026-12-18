@@ -200,8 +200,13 @@ def test_word_decoder_corrects_words(decoder, typed, expected, peak):
 
 def test_word_decoder_keeps_numbers(decoder):
     assert decoder.decode(spell_flat("4821"))[0] == "4821"
-    assert decoder.decode(spell_flat("1o0"))[0] == "1o0"
+    assert decoder.decode(spell_flat("2026"))[0] == "2026"
     assert decoder.decode(spell("4821"))[0] == "4821"
+
+
+def test_word_decoder_corrects_digit_misreads(decoder):
+    assert decoder.decode(spell_flat("w0rld"))[0] == "world"
+    assert decoder.decode(spell_flat("he1lo"))[0] == "hello"
 
 
 def test_word_decoder_keeps_correct_words(decoder):
